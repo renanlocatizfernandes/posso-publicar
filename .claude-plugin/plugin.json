@@ -1,0 +1,7 @@
+{
+  "name": "posso-publicar",
+  "version": "0.1.0",
+  "description": "Confere o projeto antes de publicar: senha exposta, botão morto e dado sem proteção.",
+  "author": { "name": "Renan Locatiz Fernandes", "url": "https://github.com/renanlocatizfernandes" },
+  "keywords": ["vibe-coding", "seguranca", "portugues"]
+}

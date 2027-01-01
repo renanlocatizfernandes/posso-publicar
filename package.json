@@ -1,0 +1,11 @@
+{
+  "name": "posso-publicar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Conferência rápida para quem faz vibe coding: senha exposta, botão morto e dado sem proteção.",
+  "type": "module",
+  "bin": { "posso-publicar": "skills/conferir/scripts/posso-publicar.mjs" },
+  "files": ["skills"],
+  "scripts": { "test": "node --test testes/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "renan-posso-publicar",
+  "description": "Posso publicar?, de Renan Locatiz Fernandes",
+  "owner": { "name": "Renan Locatiz Fernandes" },
+  "plugins": [
+    { "name": "posso-publicar", "source": "./", "description": "Confere o projeto antes de publicar." }
+  ]
+}
