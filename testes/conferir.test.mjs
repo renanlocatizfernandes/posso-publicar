@@ -59,6 +59,11 @@ test('botão morto', (t) => {
   assert.deepEqual(regras(conferir(projeto(t, { 'a.html': '<a href="#">Entrar</a>' }))), ['aviso:botao-morto']);
   assert.equal(conferir(projeto(t, { 'a.html': '<a href="#topo">Topo</a><a href="#" onclick="abrir()">x</a>' })).veredito, 'pode');
 });
+test('página simples com botão vazio e chave em TOKEN não passa', (t) => {
+  const r = conferir(projeto(t, { 'index.html': '<button onclick="">Salvar</button>\n<script>const TOKEN = "chave-falsa-9f8a7b6c5d"</script>' }));
+  assert.deepEqual(regras(r), ['bloqueio:botao-morto', 'aviso:senha-escrita']);
+  assert.equal(conferir(projeto(t, { 'a.js': 'const TOKEN = lerToken(); const token = "exemplo-123456789"; const tokenizer = "gpt-tokenizer-v12"' })).veredito, 'pode');
+});
 test('regras do Firestore', (t) => {
   const r = (x) => regras(conferir(projeto(t, { 'firestore.rules': x })));
   assert.deepEqual(r('allow read, write: if true;'), ['bloqueio:dado-aberto']);
