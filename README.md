@@ -53,4 +53,6 @@ Escreva `posso-publicar: ignorar` num comentário na mesma linha ou na linha de 
 
 Feito por [Renan Locatiz Fernandes](https://github.com/renanlocatizfernandes), com ajuda de IA.
 
+Licença [MIT](LICENSE): pode usar, copiar e mudar.
+
 **In English:** a zero-dependency pre-publish check for vibe-coded apps: leaked secrets, dead buttons and open databases. Output in Portuguese.
