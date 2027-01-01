@@ -17,7 +17,7 @@ const SEGREDOS = [
   [/\bsb_secret_[\w-]{20,}/g, 'Chave secreta do Supabase'],
   [/\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s:/@"'`]+:([^\s@"'`]{4,})@(?!localhost|127\.0\.0\.1|db\b|postgres\b)/g, 'Endereço de banco com senha'],
 ];
-const SENHA_ESCRITA = /\b(?:password|passwd|senha|secret|api_?key|access_?token|auth_?token|client_?secret)["']?\s*[:=]\s*(["'`])([^"'`\s]{12,})\1/gi;
+const SENHA_ESCRITA = /(?<![a-z])(?:[\w-]*[_-])?(?:password|passwd|senha|secret|token|(?:api|secret|private)_?key|(?:access|auth|api)token|clientsecret)["']?\s*[:=]\s*(["'`])([^"'`\s]{12,})\1/gi;
 const JWT = /\beyJ[\w-]{10,}\.(eyJ[\w-]{10,})\.[\w-]{10,}/g;
 
 // Arquivo .env só com nomes públicos não guarda segredo: esses valores já vão para o navegador.
@@ -65,6 +65,7 @@ function botaoMorto({ texto, caminho }) {
   return [
     ...todos(texto, /\bon(?:Click|Press|Submit|click|submit|tap)\s*=\s*\{\s*(?:\(\s*\w*\s*\)|\w+)\s*=>\s*(?:\{\s*(?:\/\/[^\n]*\n\s*|\/\*.*?\*\/\s*)*\}|undefined|null)\s*\}/g, morto('bloqueio', 'Botão que não faz nada')),
     ...todos(texto, /\bon(?:Click|Press|Submit)\s*=\s*\{\s*\(\s*\w*\s*\)\s*=>\s*\{?\s*(?:console\.log|alert)\([^)]*\)\s*;?\s*\}?\s*\}/g, morto('aviso', 'Botão que só mostra uma mensagem de teste')),
+    ...todos(texto, /<(?:button|a|input)\b[^>]*\bonclick\s*=\s*(["'])\s*\1[^>]*>/gi, morto('bloqueio', 'Botão que não faz nada')),
     ...todos(texto, /<a\b[^>]*\bhref\s*=\s*(?:\{\s*)?["'](?:#|javascript:void\(0\);?|)["'][^>]*>/gi, (m) => /on(?:click|Click)|@click|v-on|role=|data-/.test(m[0]) ? null : morto('aviso', 'Link que não leva a lugar nenhum')()),
   ];
 }

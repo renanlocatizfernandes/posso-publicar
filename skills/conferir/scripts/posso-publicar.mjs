@@ -78,7 +78,7 @@ export function conferir(alvo) {
   return { veredito, bloqueios, avisos, arquivos: arquivos.length, pulados, ignorados, usaGit, achados: validos };
 }
 
-const FRASE = { pode: 'PODE PUBLICAR', quase: 'QUASE: OLHE OS AVISOS', 'ainda-nao': 'AINDA NÃO', 'nada-para-conferir': 'NÃO ACHEI ARQUIVOS PARA CONFERIR' };
+const FRASE = { pode: 'PODE, PELO QUE EU SEI PROCURAR', quase: 'QUASE: OLHE OS AVISOS', 'ainda-nao': 'AINDA NÃO', 'nada-para-conferir': 'NÃO ACHEI ARQUIVOS PARA CONFERIR' };
 
 // Nome de arquivo pode trazer códigos de terminal.
 const limpo = (t) => t.replace(/[\x00-\x1f\x7f-\x9f]/g, '?');
